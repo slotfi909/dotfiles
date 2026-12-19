@@ -1,0 +1,15 @@
+tmux kill-server: kill old server; run if tmux is still running of of old configuration
+<C-b> + c: create new window
+<C-b> + n: go to previous window
+<C-b> + number: go to window number
+<C-b> + : : command mode
+	command mode:
+		rename-window name
+		rename-session name
+
+
+<C-b> + s: list all sessions in tmux
+<C-b> + r: reload configuration
+<C-b> + I: install plugins under ~/.tmux/plugins/
+
+set -g sets the new command for all panes, windows, etc.
