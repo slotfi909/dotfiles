@@ -3,7 +3,7 @@
 " ========================================
 
 set encoding=UTF-8
-set spelllang=en_us,de_de,es_es
+set spelllang=en_us
 set nohlsearch " Disable highlight on search
 set number " Enable line numbers
 set mouse=a " Enable mouse mode
@@ -18,7 +18,6 @@ set nobackup " Don't create a backup file
 set nowritebackup " Don't write backup before overwriting
 set completeopt=menuone,noselect " Better completion experience
 set whichwrap+=<,>,[,],h,l " Allow certain keys to move to the next line
-set nowrap " Display long lines as one line
 set linebreak " Don't break words when wrapping
 set scrolloff=8 " Keep 8 lines above/below cursor
 set sidescrolloff=8 " Keep 8 columns to the left/right of cursor
@@ -70,9 +69,6 @@ nnoremap <expr> j v:count == 0 ? 'gj' : 'j'
 " clear highlights
 nnoremap <Esc> :noh<CR>
 
-" save file
-nnoremap <C-s> :w<CR>
-
 " save file without auto-formatting
 nnoremap <leader>sn :noautocmd w<CR>
 
@@ -90,26 +86,10 @@ nnoremap <C-u> <C-u>zz
 nnoremap n nzzzv
 nnoremap N Nzzzv
 
-" Resize with arrows
-nnoremap <Up> :resize -2<CR>
-nnoremap <Down> :resize +2<CR>
-nnoremap <Left> :vertical resize -2<CR>
-nnoremap <Right> :vertical resize +2<CR>
-
 " Navigate buffers
 nnoremap <Tab> :bnext<CR>
 nnoremap <S-Tab> :bprevious<CR>
-nnoremap <leader>sb :buffers<CR>:buffer<Space>
-
-" increment/decrement numbers
-nnoremap <leader>+ <C-a>
-nnoremap <leader>- <C-x>
-
-" window management
-nnoremap <leader>v <C-w>v
-nnoremap <leader>h <C-w>s
-nnoremap <leader>se <C-w>=
-nnoremap <leader>xs :close<CR>
+nnoremap <leader><leader> :buffers<CR>:buffer<Space>
 
 " Navigate between splits
 nnoremap <C-k> :wincmd k<CR>
@@ -117,36 +97,8 @@ nnoremap <C-j> :wincmd j<CR>
 nnoremap <C-h> :wincmd h<CR>
 nnoremap <C-l> :wincmd l<CR>
 
-" tabs
-nnoremap <leader>to :tabnew<CR>
-nnoremap <leader>tx :tabclose<CR>
-nnoremap <leader>tn :tabn<CR>
-nnoremap <leader>tp :tabp<CR>
-
-nnoremap <leader>x :bdelete<CR>
-nnoremap <leader>b :enew<CR>
-
-" toggle line wrapping
-nnoremap <leader>lw :set wrap!<CR>
-
-" Press jk fast to exit insert mode
-inoremap jk <ESC>
-inoremap kj <ESC>
-
-" Stay in indent mode
-" vnoremap < <gv
-" vnoremap > >gv
-
 " Keep last yanked when pasting
 vnoremap p "_dP
-
-" Explicitly yank to system clipboard (highlighted and entire row)
-noremap <leader>y "+y
-noremap <leader>Y "+Y
-
-" Open file explorer
-noremap <silent> <leader>e :Lex<CR>
-
 
 " ========================================
 " Other
@@ -157,11 +109,9 @@ syntax on
 
 " Colorscheme
 " colorscheme industry
-colorscheme wildcharm
+"colorscheme wildcharm
+colorscheme desert
 set background=dark
-" hi Normal ctermbg=NONE guibg=NONE
-" hi NonText ctermbg=NONE guibg=NONE guifg=NONE ctermfg=NONE
-" hi VertSplit guibg=NONE guifg=NONE ctermbg=NONE ctermfg=NONE
 
 " Sync clipboard with OS
 if system('uname -s') == "Darwin\n"
@@ -180,15 +130,4 @@ set termguicolors
 " Use a line cursor within insert mode and a block cursor everywhere else.
 let &t_SI = "\e[6 q"
 let &t_EI = "\e[2 q"
-
-" Netrw
-"let g:netrw_banner = 0
-"let g:netrw_liststyle = 3
-"let g:netrw_browse_split = 4
-"let g:netrw_altv = 0
-"let g:netrw_winsize = 25 
-" Use 'l' instead of <CR> to open files
-"augroup netrw_setup | au!
-"    au FileType netrw nmap <buffer> l <CR>
-"augroup END
 
